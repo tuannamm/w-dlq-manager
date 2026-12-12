@@ -1,0 +1,85 @@
+{
+  "name": "w-dlq-manager",
+  "version": "0.0.1",
+  "description": "Reusable dead-letter parking and redrive worker",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "nest build",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+    "start": "nest start",
+    "start:dev": "nest start --watch",
+    "start:debug": "nest start --debug --watch",
+    "start:prod": "node dist/main",
+    "lint": "oxlint src/ test/",
+    "test": "node -e \"require('@lib-infrastructure/jest-preset/run-jest')\" -- --config jest.config.cjs",
+    "test:watch": "node -e \"require('@lib-infrastructure/jest-preset/run-jest')\" -- --config jest.config.cjs --watch",
+    "test:cov": "node -e \"require('@lib-infrastructure/jest-preset/run-jest')\" -- --config jest.config.cjs --coverage --runInBand",
+    "test:debug": "node -e \"require('@lib-infrastructure/jest-preset/run-jest')\" -- --inspect-brk --config jest.config.cjs --runInBand",
+    "test:integration": "node -e \"require('@lib-infrastructure/jest-preset/run-jest')\" -- --config jest.integration.config.cjs"
+  },
+  "dependencies": {
+    "@lib-infrastructure/core": "^0.0.1",
+    "@lib-infrastructure/database": "^0.0.1",
+    "@nestjs/common": "^12.0.1",
+    "@nestjs/config": "^12.1.1",
+    "@nestjs/core": "^12.0.1",
+    "@nestjs/mongoose": "^12.0.1",
+    "@nestjs/platform-express": "^12.0.1",
+    "mongoose": "^9.12.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "@lib-infrastructure/gateway-rpc": "^0.0.1",
+    "@lib-infrastructure/pagination": "^0.0.1",
+    "@lib-infrastructure/rabbitmq": "^0.0.1",
+    "@org/service-discovery-client": "^0.0.1",
+    "@nestjs/microservices": "^12.6.3",
+    "amqp-connection-manager": "^5.0.1",
+    "amqplib": "^2.2.1",
+    "class-validator": "^0.15.1",
+    "class-transformer": "^0.5.1"
+  },
+  "devDependencies": {
+    "@lib-infrastructure/jest-preset": "^0.0.1",
+    "@nestjs/cli": "^12.0.0",
+    "@nestjs/testing": "^12.0.1",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^24.0.0",
+    "jest": "^30.0.0",
+    "oxlint": "^1.58.0",
+    "prettier": "^3.4.2",
+    "source-map-support": "^0.5.21",
+    "ts-jest": "^29.2.5",
+    "ts-loader": "^9.5.2",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^6.0.2"
+  },
+  "engines": {
+    "node": ">=24.9.0"
+  },
+  "nx": {
+    "targets": {
+      "test": {
+        "dependsOn": [],
+        "cache": true
+      },
+      "test:integration": {
+        "dependsOn": [],
+        "cache": false
+      },
+      "test:cov": {
+        "dependsOn": [],
+        "cache": false
+      },
+      "test:watch": {
+        "dependsOn": [],
+        "cache": false
+      },
+      "test:debug": {
+        "dependsOn": [],
+        "cache": false
+      }
+    }
+  }
+}

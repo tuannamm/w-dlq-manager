@@ -1,0 +1,23 @@
+{
+  "name": "w-dlq-manager",
+  "projectType": "application",
+  "sourceRoot": "apps/w-dlq-manager/src",
+  "targets": {
+    "build": {
+      "command": "npm run build --workspace=w-dlq-manager"
+    },
+    "lint": {
+      "command": "npm run lint --workspace=w-dlq-manager"
+    },
+    "typecheck": {
+      "command": "npx tsc --project apps/w-dlq-manager/tsconfig.json --noEmit"
+    },
+    "test": {
+      "command": "npm run test --workspace=w-dlq-manager"
+    },
+    "test:integration": {
+      "command": "npm run test:integration --workspace=w-dlq-manager",
+      "cache": false
+    }
+  }
+}
