@@ -16,6 +16,7 @@ import {
 import { GatewayRpcModule } from '@lib-infrastructure/gateway-rpc/worker';
 import { ServiceDiscoveryModule } from '@org/service-discovery-client';
 import { resolveConfig, type DlqConfig } from './bootstrap/config';
+import { DlqMetrics } from './metrics';
 import { DlqManager } from './application/dlq-manager';
 import { DlqStore } from './application/ports';
 import { MongoDlqStore } from './infrastructure/persistence/mongo-dlq.store';
@@ -119,6 +120,11 @@ export class AppModule {
             ),
         },
         DlqLifecycle,
+        {
+          provide: DlqMetrics,
+          inject: [DlqStore],
+          useFactory: (store: MongoDlqStore) => new DlqMetrics(store),
+        },
       ],
       exports: [DlqStore, DlqTransport, DlqManager],
     };

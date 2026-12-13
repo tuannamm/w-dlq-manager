@@ -37,7 +37,8 @@
     "amqp-connection-manager": "^5.0.1",
     "amqplib": "^2.2.1",
     "class-validator": "^0.15.1",
-    "class-transformer": "^0.5.1"
+    "class-transformer": "^0.5.1",
+    "@lib-infrastructure/observability": "^0.0.1"
   },
   "devDependencies": {
     "@lib-infrastructure/jest-preset": "^0.0.1",

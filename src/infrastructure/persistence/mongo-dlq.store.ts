@@ -480,8 +480,8 @@ export class MongoDlqStore extends DlqStore {
           : null,
     };
   }
-  async summary() {
-    return this.messages
+  async summary(indexed = false) {
+    const query = this.messages
       .aggregate([
         { $match: { status: { $in: ['parked', 'redriving', 'exhausted'] } } },
         {
@@ -513,8 +513,8 @@ export class MongoDlqStore extends DlqStore {
           },
         },
         { $sort: { dlq: 1, sourceQueue: 1 } },
-      ])
-      .toArray();
+      ], indexed ? { hint: 'dlq_summary_active', maxTimeMS: 2000 } : undefined);
+    return query.toArray();
   }
   async *autoCandidates(now: Date) {
     for await (const row of this.messages.find({
