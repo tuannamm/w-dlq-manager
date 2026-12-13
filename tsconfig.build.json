@@ -7,6 +7,21 @@
   "exclude": ["node_modules", "test", "dist", "**/*spec.ts"],
   "references": [
     {
+      "path": "../lib-infrastructure/libs/observability/tsconfig.lib.json"
+    },
+    {
+      "path": "../lib-infrastructure/libs/service-discovery-client/tsconfig.lib.json"
+    },
+    {
+      "path": "../lib-infrastructure/libs/rabbitmq/tsconfig.lib.json"
+    },
+    {
+      "path": "../lib-infrastructure/libs/pagination/tsconfig.lib.json"
+    },
+    {
+      "path": "../lib-infrastructure/libs/gateway-rpc/tsconfig.lib.json"
+    },
+    {
       "path": "../lib-infrastructure/libs/database/tsconfig.lib.json"
     },
     {
@@ -14,18 +29,6 @@
     },
     {
       "path": "../lib-infrastructure/libs/jest-preset/tsconfig.lib.json"
-    },
-    {
-      "path": "../lib-infrastructure/libs/gateway-rpc/tsconfig.lib.json"
-    },
-    {
-      "path": "../lib-infrastructure/libs/pagination/tsconfig.lib.json"
-    },
-    {
-      "path": "../lib-infrastructure/libs/rabbitmq/tsconfig.lib.json"
-    },
-    {
-      "path": "../lib-infrastructure/libs/service-discovery-client/tsconfig.lib.json"
     }
   ]
 }

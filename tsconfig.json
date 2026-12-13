@@ -22,6 +22,21 @@
   },
   "references": [
     {
+      "path": "../lib-infrastructure/libs/observability"
+    },
+    {
+      "path": "../lib-infrastructure/libs/service-discovery-client"
+    },
+    {
+      "path": "../lib-infrastructure/libs/rabbitmq"
+    },
+    {
+      "path": "../lib-infrastructure/libs/pagination"
+    },
+    {
+      "path": "../lib-infrastructure/libs/gateway-rpc"
+    },
+    {
       "path": "../lib-infrastructure/libs/database"
     },
     {
@@ -29,18 +44,6 @@
     },
     {
       "path": "../lib-infrastructure/libs/jest-preset"
-    },
-    {
-      "path": "../lib-infrastructure/libs/gateway-rpc/tsconfig.json"
-    },
-    {
-      "path": "../lib-infrastructure/libs/pagination/tsconfig.json"
-    },
-    {
-      "path": "../lib-infrastructure/libs/rabbitmq/tsconfig.json"
-    },
-    {
-      "path": "../lib-infrastructure/libs/service-discovery-client/tsconfig.json"
     }
   ],
   "exclude": [
