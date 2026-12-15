@@ -25,6 +25,15 @@ describe('RPC input and filter validation', () => {
       expect(rpcError(error).statusCode).toBe(422);
     }
   });
+  it.each([1, 50, 100, '1', '50', '100'])('normalizes valid list limit %j', (limit) => {
+    expect(filterInput({ limit }, true)).toEqual({ limit: Number(limit) });
+  });
+  it.each(['abc', '0', '101', '1.5', '', ' 50', '+1', '1e1'])('rejects invalid list limit %j', (limit) => {
+    expect(() => filterInput({ limit }, true)).toThrow('limit must be 1 to 100');
+  });
+  it('normalizes a gateway query string through the RPC input', () => {
+    expect(filterInput(parseGatewayInput(ListInput, { limit: '50' }), true)).toEqual({ limit: 50 });
+  });
   it('allows only the fixed server-sort list contract and parked-only bulk filters', () => {
     expect(
       filterInput({ dlq: 'source.dlq', status: 'parked', limit: 10 }, true),

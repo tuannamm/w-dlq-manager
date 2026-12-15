@@ -36,13 +36,11 @@ export function filterInput(value: unknown, list = false): ListInput {
   for (const [key, item] of Object.entries(input)) {
     if (item === undefined) continue;
     if (key === 'limit') {
-      if (
-        typeof item !== 'number' ||
-        !Number.isInteger(item) ||
-        item < 1 ||
-        item > 100
-      )
+      const limit = typeof item === 'string' && /^\d+$/.test(item) ? Number(item) : item;
+      if (typeof limit !== 'number' || !Number.isInteger(limit) || limit < 1 || limit > 100)
         invalid('limit must be 1 to 100');
+      result[key] = limit;
+      continue;
     } else if (
       typeof item !== 'string' ||
       !item.trim() ||

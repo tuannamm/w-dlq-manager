@@ -1970,7 +1970,7 @@ describe('parking and redrive with real RabbitMQ and MongoDB', () => {
   it('uses stable keyset pages without totals and rejects cursor/filter mismatch', async () => {
     await transport.start();
     for (let i = 0; i < 3; i++) await parked(await fail());
-    const first = await manager.list({ limit: 2 });
+    const first = await manager.list({ limit: '2' });
     const second = await manager.list({ limit: 2, cursor: first.nextCursor });
     expect(first.items).toHaveLength(2);
     expect(second.items).toHaveLength(1);
